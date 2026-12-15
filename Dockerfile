@@ -1,6 +1,7 @@
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
+    USER=root \
     VPN_LOCATION="" \
     SOCKS_HOST="0.0.0.0" \
     SOCKS_PORT="1080" \
