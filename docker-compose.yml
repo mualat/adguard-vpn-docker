@@ -1,0 +1,19 @@
+services:
+  adguard-vpn-proxy:
+    build: .
+    container_name: adguard-vpn-proxy
+    restart: unless-stopped
+    environment:
+      VPN_LOCATION: "US"
+      SOCKS_HOST: "0.0.0.0"
+      SOCKS_PORT: "1080"
+      SOCKS_USER: "proxyuser"
+      SOCKS_PASS: "change_this_strong_password"
+    ports:
+      - "127.0.0.1:1080:1080"
+    volumes:
+      - adguard-vpn-data:/root/.local/share/adguardvpn-cli
+      - adguard-vpn-data:/var/lib/adguardvpn-cli
+
+volumes:
+  adguard-vpn-data:
